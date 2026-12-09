@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /m/
+Disallow: /a/
+Disallow: /g/
+Disallow: /media.php
+Disallow: /play.php
+Disallow: /responder.php
+Disallow: /aporte.php
+Disallow: /gestionar.php

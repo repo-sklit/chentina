@@ -1,0 +1,11 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# /m/abcd1234efgh  ->  m.php?c=abcd1234efgh        (link del NFC / QR)
+RewriteRule ^m/([a-z0-9]{8,32})/?$ m.php?c=$1 [L,QSA]
+# /a/abcd1234efgh  ->  aporte.php?k=abcd1234efgh   (link para sumar voces)
+RewriteRule ^a/([a-z0-9]{8,32})/?$ aporte.php?k=$1 [L,QSA]
+# /g/abcd1234efgh  ->  gestionar.php?g=abcd1234efgh (link privado de gestión)
+RewriteRule ^g/([a-z0-9]{8,32})/?$ gestionar.php?g=$1 [L,QSA]
+</IfModule>
