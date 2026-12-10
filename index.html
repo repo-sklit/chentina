@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.png">
 <meta property="og:title" content="CHENTINA · Regalos que hablan">
 <meta property="og:description" content="Un parlante con tu mensaje de voz. Apoyás el celular y suena.">
-<meta property="og:image" content="img/tv.png">
+<meta property="og:image" content="img/hero-luz.jpg">
 <style>
 :root{--ink:#1B1A17;--red:#B8321F;--red2:#D64933;--sand:#E8DFCB;--cream:#F6F1E7}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -126,23 +126,51 @@ footer img{height:46px;margin:0 auto 12px}
 .mdl .pr strong{display:block;font-size:1.9rem;color:var(--red)}
 .mdl .pr small{color:#7a7468}
 .mdl .btn{margin-top:auto}
+
+.top{background:radial-gradient(ellipse at 72% 40%,#3b2a7a 0,#1d1550 38%,#0c0a22 78%);color:#F6F1E7;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:44px 44px;opacity:.09}
+.top header,.top .hero{position:relative}
+.top .hero{padding:30px 0 70px}
+.top .hero .wrap{grid-template-columns:1fr 1fr;gap:20px}
+.top h1{color:#fff;font-size:clamp(2rem,4.4vw,3.1rem)}
+.top h1 em{color:#ff8a6b;text-shadow:0 0 28px rgba(255,138,107,.55)}
+.top .hero p{color:#e8dfcb}
+.kick{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#ffd9cf;font-weight:700;font-size:.82rem;letter-spacing:.5px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.pts{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pts li{font-size:.85rem;font-weight:600;color:#e8dfcb;padding:5px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px}
+.top .hv{position:relative;text-align:center}
+.top .hv img{max-height:none;filter:none;height:auto;aspect-ratio:1/1;width:100%;max-width:520px;margin:auto;border-radius:28px;box-shadow:0 0 70px rgba(80,255,190,.25)}
+.top .hv small{display:block;color:#a9a2c8;font-size:.72rem;margin-top:6px}
+.boxs .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.boxs img{height:auto;width:100%;max-width:440px;margin:auto;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.boxs h2{text-align:left;margin-bottom:14px}
+.boxs ul{list-style:none;margin:16px 0 24px}
+.boxs li{padding:8px 0 8px 30px;position:relative;font-size:1.02rem}
+.boxs li:before{content:"\2665";color:var(--red);position:absolute;left:0}
+@media(max-width:720px){.top .hero .wrap{grid-template-columns:1fr}.top .hero{text-align:center}.cta,.pts{justify-content:center}.boxs .wrap{grid-template-columns:1fr}.boxs h2{text-align:center}}
 </style>
 </head>
 <body>
 
+<div class="top">
 <header><div class="wrap">
-  <img src="img/logo.png" alt="CHENTINA">
+  <img src="img/logo-claro.png" alt="CHENTINA">
   <a class="btn sm" href="https://wa.me/5491161281740?text=Hola%21%20Quiero%20un%20parlante%20CHENTINA" target="_blank" rel="noopener">Pedir por WhatsApp</a>
 </div></header>
-
 <div class="hero"><div class="wrap">
   <div>
-    <h1>Un regalo que <em>habla</em> con la voz de quien más querés</h1>
-    <p>Parlantes con un mensaje de voz guardado adentro. Apoyás el celular en el chip y suena: el “te quiero”, el cuento de la abuela, la voz de papá.</p>
-    <a class="btn" href="#pedido">Quiero el mío</a>
+    <span class="kick">Nuevo · Parlante con luz</span>
+    <h1>Tu foto se <em>ilumina</em>.<br>Su voz se <em>escucha</em>.</h1>
+    <p>Imprimimos tu foto en una lámina translúcida: la luz de colores del astronauta la atraviesa y la hace brillar. Y cuando apoyás el celular en el chip, suena tu mensaje de voz.</p>
+    <div class="cta"><a class="btn" href="#pedido">Quiero el mío</a><a class="btn ghost" href="#demo">Escuchá cómo suena</a></div>
+    <ul class="pts"><li>Foto iluminada</li><li>Mensaje de voz</li><li>Chip NFC + QR</li></ul>
   </div>
-  <img src="img/astronauta.png" alt="Parlante astronauta con foto en el casco">
+  <div class="hv"><img src="img/hero-luz.jpg" alt="Parlante astronauta con una foto de familia iluminada por luces de colores" width="900" height="900"><small>Imagen ilustrativa</small></div>
 </div></div>
+</div>
 
 <section class="alt"><div class="wrap">
   <h2>Así de fácil</h2>
@@ -150,6 +178,16 @@ footer img{height:46px;margin:0 auto 12px}
     <div class="card"><div class="n">1</div><h3>Elegís y pedís</h3><p>Elegís el modelo y nos escribís por WhatsApp.</p></div>
     <div class="card"><div class="n">2</div><h3>Mandás tu audio</h3><p>Nos pasás el mensaje de voz y los nombres para la etiqueta. Podés sumar una foto.</p></div>
     <div class="card"><div class="n">3</div><h3>Apoyan el celular</h3><p>Quien lo recibe acerca el celular al chip (o escanea el QR) y escucha tu voz. Sin apps.</p></div>
+  </div>
+</div></section>
+
+<section class="boxs"><div class="wrap">
+  <img src="img/caja.jpg" alt="Caja de regalo CHENTINA con el astronauta iluminado" width="1000" height="1029" loading="lazy">
+  <div>
+    <h2>Llega en su caja de regalo</h2>
+    <p>Lo recibís listo para regalar: caja con diseño propio, parlante con tu foto iluminada y el mensaje de voz guardado adentro.</p>
+    <ul><li>Foto impresa en lámina translúcida, iluminada por el parlante</li><li>Etiqueta con los nombres</li><li>Chip NFC y código QR para escuchar el mensaje</li><li>Caja de regalo incluida en el precio</li></ul>
+    <a class="btn" href="#pedido">Quiero regalar uno</a>
   </div>
 </div></section>
 
@@ -179,7 +217,7 @@ footer img{height:46px;margin:0 auto 12px}
   </div>
 </div></section>
 
-<section class="demo"><div class="wrap">
+<section class="demo" id="demo"><div class="wrap">
   <h2>Escuchá cómo suena</h2>
   <p class="sub">Así se escucha un mensaje cuando apoyás el celular en el chip. Tocá play.</p>
   <div class="player" id="player">
