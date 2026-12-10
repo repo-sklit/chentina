@@ -81,7 +81,7 @@ footer img{height:46px;margin:0 auto 12px}
 .order .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .order .opts label{margin:0;border:2px solid var(--sand);border-radius:14px;padding:10px;cursor:pointer;text-align:center;font-weight:600}
 .order .opts input{position:absolute;opacity:0;pointer-events:none}.order .opts label{position:relative}.order .opts label:has(input:focus-visible){outline:3px solid var(--ink)}
-.order .opts label:has(input:checked){border-color:var(--red);background:#fbeee9}
+.order .opts label{opacity:.65;transition:.15s}.order .opts label.sel{border-color:var(--red);background:#fbeee9;opacity:1;box-shadow:0 0 0 2px var(--red)}.order .opts label.sel:after{content:'\2713  Elegido';position:absolute;top:-10px;right:-6px;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
 .order .opts img{height:90px;margin:0 auto 6px;object-fit:contain}
 .order button{width:100%;margin-top:20px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1.05rem}
 .order .hint{font-size:.82rem;color:#7a7468;margin-top:12px;text-align:center}
@@ -232,6 +232,10 @@ footer img{height:46px;margin:0 auto 12px}
   var PEDIDO_URL="";
   var WSP="5491161281740";
   var f=document.getElementById('fpedido'),st=document.getElementById('estado');
+  var radios=f.querySelectorAll('input[name=modelo]');
+  function marcar(){for(var i=0;i<radios.length;i++){radios[i].parentNode.className=radios[i].checked?'sel':''}}
+  for(var i=0;i<radios.length;i++){radios[i].addEventListener('change',marcar)}
+  marcar();
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var d=new FormData(f),de=(d.get('de_nombre')||'').trim(),w=(d.get('whatsapp')||'').trim();
