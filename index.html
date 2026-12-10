@@ -105,6 +105,27 @@ footer img{height:46px;margin:0 auto 12px}
 .vox .tn{display:block;font-size:.78rem;color:#7a7468;margin-top:8px;min-height:1em}
 .vox .tag{display:inline-block;background:var(--red);color:#fff;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:8px}
 @media(max-width:640px){.vox{grid-template-columns:1fr}}
+
+.models{gap:28px}
+.mdl{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.10);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.mdl:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.16)}
+.mdl .stage{position:relative;height:340px;display:grid;place-items:center;overflow:hidden}
+.mdl.astro .stage{background:radial-gradient(circle at 50% 38%,#3a3f8f 0,#1b1f4d 55%,#0d1030 100%)}
+.mdl.tele .stage{background:radial-gradient(circle at 50% 42%,#ffe9b8 0,#f4cf8a 45%,#e9b765 100%)}
+.mdl .stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.6px);background-size:46px 46px;opacity:.18}
+.mdl.tele .stage:before{background-image:radial-gradient(#fff 2px,transparent 2.4px);opacity:.35}
+.mdl .stage img{position:relative;height:270px;width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.4));transition:transform .3s}
+.mdl:hover .stage img{transform:scale(1.05) rotate(-1.5deg)}
+.mdl .pill{position:absolute;top:14px;left:14px;z-index:2;background:var(--red);color:#fff;font-size:.78rem;font-weight:700;padding:5px 13px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.mdl .body{padding:22px 24px 26px;text-align:center;display:flex;flex-direction:column;gap:12px;flex:1}
+.mdl h3{font-size:1.5rem}
+.mdl .tag{color:#5c574d}
+.mdl .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mdl .chips span{background:var(--sand);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600}
+.mdl .pr{margin-top:4px}
+.mdl .pr strong{display:block;font-size:1.9rem;color:var(--red)}
+.mdl .pr small{color:#7a7468}
+.mdl .btn{margin-top:auto}
 </style>
 </head>
 <body>
@@ -135,16 +156,26 @@ footer img{height:46px;margin:0 auto 12px}
 <section><div class="wrap">
   <h2>Elegí tu modelo</h2>
   <div class="models">
-    <div class="model">
-      <img src="img/astronauta.png" alt="Parlante astronauta">
-      <h3>Astronauta</h3>
-      <ul><li>Bluetooth con luz de colores</li><li>Foto en el casco (opcional)</li><li>Ideal para chicos</li></ul>
-    </div>
-    <div class="model">
-      <img src="img/tv.png" alt="Parlante tele retro">
-      <h3>Tele retro</h3>
-      <ul><li>Parlante y radio, diseño de tele antigua</li><li>Etiqueta con nombres + foto</li><li>Ideal para abuelos y mamás</li></ul>
-    </div>
+    <article class="mdl astro">
+      <div class="stage"><span class="pill">Ideal para chicos</span><img src="img/astronauta.png" alt="Parlante astronauta con foto en el casco" width="425" height="694" loading="lazy"></div>
+      <div class="body">
+        <h3>Astronauta</h3>
+        <p class="tag">Luz de colores y la foto del chico en el casco.</p>
+        <div class="chips"><span>Bluetooth</span><span>Luz de colores</span><span>Foto en el casco</span><span>Chip NFC + QR</span></div>
+        <p class="pr"><strong>$50.000</strong><small>grabación, chip, etiqueta y caja</small></p>
+        <a class="btn pick" href="#pedido" data-model="astronauta" data-oc="" data-voz="">Elegir el astronauta</a>
+      </div>
+    </article>
+    <article class="mdl tele">
+      <div class="stage"><span class="pill">Ideal para abuelos y mamás</span><img src="img/tv.png" alt="Parlante tele retro con foto" width="781" height="700" loading="lazy"></div>
+      <div class="body">
+        <h3>Tele retro</h3>
+        <p class="tag">Diseño de tele antigua, con la foto en la pantalla.</p>
+        <div class="chips"><span>Parlante y radio</span><span>Foto en la pantalla</span><span>Etiqueta con nombres</span><span>Chip NFC + QR</span></div>
+        <p class="pr"><strong>$50.000</strong><small>grabación, chip, etiqueta y caja</small></p>
+        <a class="btn pick" href="#pedido" data-model="tele" data-oc="" data-voz="">Elegir la tele</a>
+      </div>
+    </article>
   </div>
 </div></section>
 
@@ -347,7 +378,8 @@ footer img{height:46px;margin:0 auto 12px}
   function setSel(sel,val){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===val){sel.selectedIndex=i;return}}}
   [].forEach.call(document.querySelectorAll('.pick'),function(a){
     a.addEventListener('click',function(){
-      setSel(oc,a.getAttribute('data-oc')||''); var v=a.getAttribute('data-voz');
+      var mo=a.getAttribute('data-model');if(mo){var r=document.querySelector('input[name=modelo][value='+mo+']');if(r){r.checked=true;r.dispatchEvent(new Event('change'))}}
+      if(a.hasAttribute('data-oc')&&a.getAttribute('data-oc')!=='')setSel(oc,a.getAttribute('data-oc')); var v=a.getAttribute('data-voz');
       vz.selectedIndex=0; if(v)setSel(vz,v);
     });
   });
