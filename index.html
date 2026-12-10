@@ -80,7 +80,7 @@ footer img{height:46px;margin:0 auto 12px}
 .order .chk input{width:auto}
 .order .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .order .opts label{margin:0;border:2px solid var(--sand);border-radius:14px;padding:10px;cursor:pointer;text-align:center;font-weight:600}
-.order .opts input{position:absolute;opacity:0;pointer-events:none}.order .opts label{position:relative}.order .opts label:has(input:focus-visible){outline:3px solid var(--ink)}
+.order .opts input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;left:0;top:0}.order .opts label{position:relative}.order .opts label:has(input:focus-visible){outline:3px solid var(--ink)}
 .order .opts label{opacity:.65;transition:.15s}.order .opts label.sel{border-color:var(--red);background:#fbeee9;opacity:1;box-shadow:0 0 0 2px var(--red)}.order .opts label.sel:after{content:'\2713  Elegido';position:absolute;top:-10px;right:-6px;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
 .order .opts img{height:90px;margin:0 auto 6px;object-fit:contain}
 .order button{width:100%;margin-top:20px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1.05rem}
@@ -151,6 +151,53 @@ footer img{height:46px;margin:0 auto 12px}
 .boxs li{padding:8px 0 8px 30px;position:relative;font-size:1.02rem}
 .boxs li:before{content:"\2665";color:var(--red);position:absolute;left:0}
 @media(max-width:720px){.top .hero .wrap{grid-template-columns:1fr}.top .hero{text-align:center}.cta,.pts{justify-content:center}.boxs .wrap{grid-template-columns:1fr}.boxs h2{text-align:center}}
+
+/* ===== v3: mejoras de diseño ===== */
+.wa .tx{display:none}
+.top{border-radius:0 0 36px 36px}
+h2:after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,#B8321F,#ff8a6b,#7b5cff);margin:12px auto 0}
+.boxs h2:after,.top h1:after{display:none}
+.alt{background:var(--sand) radial-gradient(rgba(27,26,23,.06) 1.2px,transparent 1.6px) 0 0/28px 28px}
+.price .box{background:radial-gradient(ellipse at 50% 0,#3b2a7a 0,#1d1550 45%,#0c0a22 100%);box-shadow:0 0 60px rgba(123,92,255,.35)}
+.price .big{text-shadow:0 0 30px rgba(255,138,107,.6)}
+.dots{display:none}
+@media(max-width:720px){
+ body{padding-bottom:86px}
+ .wrap{padding:0 18px}
+ section{padding:46px 0}
+ .top{border-radius:0 0 28px 28px}
+ .top header{padding:14px 0}
+ .top header img{height:38px}
+ .top .hero{padding:6px 0 46px}
+ .top .hero .wrap{display:flex;flex-direction:column;gap:6px}
+ .top .hv{order:-1;margin:0 -6px}
+ .top .hv img{max-width:300px;border-radius:26px;box-shadow:0 0 60px rgba(80,255,190,.35),0 20px 40px rgba(0,0,0,.4)}
+ .top .hv small{margin-top:4px}
+ .kick{margin:10px 0 12px;font-size:.78rem}
+ .top h1{font-size:2.05rem;line-height:1.08;margin-bottom:12px}
+ .top .hero p{font-size:1rem;margin-bottom:18px;color:#d9d1ee}
+ .cta{flex-direction:column;gap:10px;width:100%}
+ .cta .btn{width:100%;text-align:center;padding:15px 20px;font-size:1.05rem}
+ .pts{gap:8px;margin-top:18px}
+ .pts li{font-size:.76rem;padding:4px 10px}
+ .scroller{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:6px 18px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .scroller::-webkit-scrollbar{display:none}
+ .scroller>*{flex:0 0 82%;scroll-snap-align:center}
+ .steps.scroller>*{flex-basis:78%}
+ .dots{display:flex;justify-content:center;gap:7px;margin-top:2px}
+ .dots i{width:7px;height:7px;border-radius:50%;background:rgba(27,26,23,.22);transition:.2s}
+ .dots i.on{background:var(--red);width:20px;border-radius:6px}
+ .mdl .stage{height:290px}
+ .mdl .stage img{height:230px}
+ .card{padding:22px}
+ .occ{gap:10px}
+ h2{font-size:1.65rem;margin-bottom:22px}
+ .price .big{font-size:2.8rem}
+ .order input,.order select,.order textarea{font-size:16px;padding:14px}
+ .wa{left:12px;right:12px;bottom:12px;width:auto;height:58px;border-radius:999px;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;gap:10px;align-items:center;justify-content:center;font-size:1.05rem;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:0 18px}
+ .wa .ic{font-size:1.45rem}
+ .wa .tx{display:inline}
+}
 </style>
 </head>
 <body>
@@ -174,7 +221,7 @@ footer img{height:46px;margin:0 auto 12px}
 
 <section class="alt"><div class="wrap">
   <h2>Así de fácil</h2>
-  <div class="steps">
+  <div class="steps scroller" data-dots>
     <div class="card"><div class="n">1</div><h3>Elegís y pedís</h3><p>Elegís el modelo y nos escribís por WhatsApp.</p></div>
     <div class="card"><div class="n">2</div><h3>Mandás tu audio</h3><p>Nos pasás el mensaje de voz y los nombres para la etiqueta. Podés sumar una foto.</p></div>
     <div class="card"><div class="n">3</div><h3>Apoyan el celular</h3><p>Quien lo recibe acerca el celular al chip (o escanea el QR) y escucha tu voz. Sin apps.</p></div>
@@ -193,7 +240,7 @@ footer img{height:46px;margin:0 auto 12px}
 
 <section><div class="wrap">
   <h2>Elegí tu modelo</h2>
-  <div class="models">
+  <div class="models scroller" data-dots>
     <article class="mdl astro">
       <div class="stage"><span class="pill">Ideal para chicos</span><img src="img/astronauta.png" alt="Parlante astronauta con foto en el casco" width="425" height="694" loading="lazy"></div>
       <div class="body">
@@ -247,9 +294,9 @@ footer img{height:46px;margin:0 auto 12px}
 <section class="alt"><div class="wrap">
   <h2>Mensajes de Papá Noel y los Reyes, con su nombre</h2>
   <p style="text-align:center;max-width:580px;margin:-12px auto 26px">Nosotros grabamos la voz. Vos elegís cómo se llama el chico y qué querés que le digan. Cuando apoya el celular en el chip, escucha su nombre.</p>
-  <div class="vox">
-    <div class="card"><span class="tag">Navidad</span><h3>Papá Noel</h3><p>“¡Jo, jo, jo! Hola, Lucía…”</p>
-      <div class="pl mp" data-audio="audio/papa-noel.mp3" data-pitch="0.55" data-rate="0.8" data-text="Jo, jo, jo! Hola Lucía. Soy Papá Noel y te hablo desde el Polo Norte. Me contaron que te portaste muy bien este año y que ayudaste mucho en tu casa. Por eso te mando este regalo, con muchísimo cariño. Cuidá a tu familia, y recordá que la magia está en quererse. Feliz Navidad.">
+  <div class="vox scroller" data-dots>
+    <div class="card"><span class="tag">Navidad</span><h3>Papá Noel</h3><p>“¡Jo, jo, jo! Hola, Charo y Vicentina…”</p>
+      <div class="pl mp" data-audio="audio/papa-noel.mp3" data-pitch="0.55" data-rate="0.8" data-text="Jo, jo, jo! Hola Charo y Vicentina. Soy Papá Noel y les hablo desde el Polo Norte. Me contaron que se portaron muy bien este año y que ayudaron mucho en su casa. Por eso les mando este regalo, con muchísimo cariño. Cuiden a su familia, y recuerden que la magia está en quererse. Feliz Navidad.">
         <button class="play" aria-label="Escuchar a Papá Noel">▶</button><div class="bars"></div></div>
       <small class="tn"></small>
       <ul><li>Dice su nombre</li><li>Menciona algo que hizo bien</li><li>Podés bloquearlo hasta el 24/12</li></ul>
@@ -315,7 +362,7 @@ footer img{height:46px;margin:0 auto 12px}
   <p style="opacity:.6;font-size:.85rem;margin-top:8px">© 2026 CHENTINA</p>
 </div></footer>
 
-<a class="wa" href="https://wa.me/5491161281740?text=Hola%21%20Quiero%20un%20parlante%20CHENTINA" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="wa" href="https://wa.me/5491161281740?text=Hola%21%20Quiero%20un%20parlante%20CHENTINA" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic">💬</span><span class="tx">Pedir por WhatsApp · $50.000</span></a>
 <script>
 (function(){
   var TEXT="Lucía, mi amor. Cuando escuches esto quiero que sepas lo mucho que te esperamos y lo felices que estamos de tenerte. Te quiero con toda el alma. Besos, cariños de la tía Nieve.";
@@ -421,6 +468,19 @@ footer img{height:46px;margin:0 auto 12px}
       vz.selectedIndex=0; if(v)setSel(vz,v);
     });
   });
+})();
+</script>
+<script>
+(function(){
+ document.querySelectorAll('[data-dots]').forEach(function(sc){
+  var kids=sc.children,d=document.createElement('div');d.className='dots';
+  for(var i=0;i<kids.length;i++){d.appendChild(document.createElement('i'))}
+  sc.parentNode.insertBefore(d,sc.nextSibling);
+  function upd(){var c=sc.scrollLeft+sc.clientWidth/2,best=0,bd=1e9;
+   for(var i=0;i<kids.length;i++){var m=kids[i].offsetLeft+kids[i].offsetWidth/2,x=Math.abs(m-c);if(x<bd){bd=x;best=i}}
+   for(var j=0;j<d.children.length;j++)d.children[j].className=j===best?'on':''}
+  sc.addEventListener('scroll',upd,{passive:true});upd();
+ });
 })();
 </script>
 </body>
