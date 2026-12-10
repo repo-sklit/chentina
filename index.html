@@ -88,6 +88,23 @@ footer img{height:46px;margin:0 auto 12px}
 .order .hp{position:absolute;left:-9999px}
 #estado{margin-top:12px;text-align:center;font-weight:600}
 @media(max-width:560px){.order .two{grid-template-columns:1fr}}
+
+.occ{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.occ figure{border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12);background:#fff}
+.occ img{width:100%;height:auto}
+@media(max-width:560px){.occ{gap:10px}}
+
+.vox{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.vox .card{text-align:center}
+.vox .card h3{font-size:1.25rem;margin-bottom:4px}
+.vox .card ul{list-style:none;text-align:left;margin:14px auto 0;max-width:290px;font-size:.95rem}
+.vox .card li{padding:3px 0 3px 24px;position:relative}
+.vox .card li:before{content:"\2665";color:var(--red);position:absolute;left:0}
+.vox .pl{margin-top:16px;justify-content:center}
+.vox .bars{max-width:170px}
+.vox .tn{display:block;font-size:.78rem;color:#7a7468;margin-top:8px;min-height:1em}
+.vox .tag{display:inline-block;background:var(--red);color:#fff;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+@media(max-width:640px){.vox{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -145,6 +162,36 @@ footer img{height:46px;margin:0 auto 12px}
   <p class="note">Ejemplo ilustrativo. Tu mensaje se graba con tu propia voz.</p>
 </div></section>
 
+<section><div class="wrap">
+  <h2>Para cada ocasión</h2>
+  <p style="text-align:center;max-width:560px;margin:-12px auto 26px">Navidad, Reyes, un casamiento o ese amigo que no ves hace tiempo: tu voz llega adentro del regalo.</p>
+  <div class="occ">
+    <figure><img src="img/amigo-invisible.jpg" alt="Parlante tele retro para el amigo invisible" loading="lazy"></figure>
+    <figure><img src="img/papa-noel.jpg" alt="Parlante astronauta con mensaje de Papá Noel" loading="lazy"></figure>
+    <figure><img src="img/reyes-magos.jpg" alt="Parlante tele retro para Reyes Magos" loading="lazy"></figure>
+    <figure><img src="img/casamiento.jpg" alt="Parlante souvenir para casamientos" loading="lazy"></figure>
+  </div>
+  <p style="text-align:center;margin-top:24px"><a class="btn" href="#pedido">Quiero el mío</a></p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Mensajes de Papá Noel y los Reyes, con su nombre</h2>
+  <p style="text-align:center;max-width:580px;margin:-12px auto 26px">Nosotros grabamos la voz. Vos elegís cómo se llama el chico y qué querés que le digan. Cuando apoya el celular en el chip, escucha su nombre.</p>
+  <div class="vox">
+    <div class="card"><span class="tag">Navidad</span><h3>Papá Noel</h3><p>“¡Jo, jo, jo! Hola, Lucía…”</p>
+      <div class="pl mp" data-audio="audio/papa-noel.mp3" data-pitch="0.55" data-rate="0.8" data-text="Jo, jo, jo! Hola Lucía. Soy Papá Noel y te hablo desde el Polo Norte. Me contaron que te portaste muy bien este año y que ayudaste mucho en tu casa. Por eso te mando este regalo, con muchísimo cariño. Cuidá a tu familia, y recordá que la magia está en quererse. Feliz Navidad.">
+        <button class="play" aria-label="Escuchar a Papá Noel">▶</button><div class="bars"></div></div>
+      <small class="tn"></small>
+      <ul><li>Dice su nombre</li><li>Menciona algo que hizo bien</li><li>Podés bloquearlo hasta el 24/12</li></ul></div>
+    <div class="card"><span class="tag">6 de enero</span><h3>Reyes Magos</h3><p>“Melchor, Gaspar y Baltasar te saludan, Mateo…”</p>
+      <div class="pl mp" data-audio="audio/reyes.mp3" data-pitch="0.75" data-rate="0.85" data-text="Hola Mateo. Somos Melchor, Gaspar y Baltasar, y llegamos de muy lejos siguiendo la estrella. Sabemos que sos un gran hermano y que cuidás tus cosas. Dejamos este regalo escondido para vos. Compartí con los demás, y recordá que la magia está en quererse. Hasta el año que viene.">
+        <button class="play" aria-label="Escuchar a los Reyes Magos">▶</button><div class="bars"></div></div>
+      <small class="tn"></small>
+      <ul><li>Dice su nombre</li><li>Los tres Reyes en un mismo mensaje</li><li>Podés bloquearlo hasta el 5/1</li></ul></div>
+  </div>
+  <p style="text-align:center;margin-top:24px"><a class="btn" href="#pedido">Pedir con su nombre</a></p>
+</div></section>
+
 <section class="alt price"><div class="wrap">
   <div class="box">
     <p>Precio por parlante</p>
@@ -171,6 +218,8 @@ footer img{height:46px;margin:0 auto 12px}
         <select id="oc" name="ocasion"><option>Cumpleaños</option><option>Día de la Madre</option><option>Día del Padre</option><option>Navidad</option><option>Nacimiento</option><option>Aniversario</option><option>Otra</option></select></div>
       <div><label for="wsp">Tu WhatsApp</label><input id="wsp" name="whatsapp" type="tel" maxlength="30" required placeholder="11 5555 1234" autocomplete="tel"></div>
     </div>
+    <label for="vz">¿Quién graba el mensaje?</label>
+    <select id="vz" name="voz"><option value="">Lo grabo yo / mando mi audio</option><option>Papá Noel, con el nombre del chico</option><option>Reyes Magos, con el nombre del chico</option></select>
     <label class="chk"><input type="checkbox" name="con_foto"> Quiero sumar una foto (casco o etiqueta)</label>
     <label for="nt">Algo más que quieras contarnos (opcional)</label>
     <textarea id="nt" name="notas" maxlength="500"></textarea>
@@ -241,13 +290,13 @@ footer img{height:46px;margin:0 auto 12px}
     var d=new FormData(f),de=(d.get('de_nombre')||'').trim(),w=(d.get('whatsapp')||'').trim();
     if(!de||w.replace(/\D/g,'').length<8){st.style.color='#B8321F';st.textContent='Completá tu nombre y tu WhatsApp.';return}
     var data={modelo:d.get('modelo'),de_nombre:de,destinatario:(d.get('destinatario')||'').trim(),ocasion:d.get('ocasion'),
-      con_foto:!!d.get('con_foto'),whatsapp:w,notas:(d.get('notas')||'').trim(),web:d.get('web')||''};
-    var btn=f.querySelector('button');btn.disabled=true;st.style.color='#1B1A17';st.textContent='Enviando…';
+      voz:d.get('voz')||'',con_foto:!!d.get('con_foto'),whatsapp:w,notas:((d.get('voz')?'Voz: '+d.get('voz')+'. ':'')+(d.get('notas')||'').trim()),web:d.get('web')||''};
+    var RAW=(d.get('notas')||'').trim();var btn=f.querySelector('button');btn.disabled=true;st.style.color='#1B1A17';st.textContent='Enviando…';
     function ir(ref){
       var modelo=data.modelo==='tele'?'Tele retro':'Astronauta';
       var t='Hola! Quiero un parlante CHENTINA.'+(ref?'\nPedido #'+ref:'')+'\nModelo: '+modelo+'\nDe: '+data.de_nombre
-        +(data.destinatario?'\nPara: '+data.destinatario:'')+'\nOcasión: '+data.ocasion+(data.con_foto?'\nCon foto':'')
-        +'\nMi WhatsApp: '+data.whatsapp+(data.notas?'\nNotas: '+data.notas:'');
+        +(data.destinatario?'\nPara: '+data.destinatario:'')+'\nOcasión: '+data.ocasion+(data.voz?'\nVoz: '+data.voz+' (precio a confirmar)':'')+(data.con_foto?'\nCon foto':'')
+        +'\nMi WhatsApp: '+data.whatsapp+(RAW?'\nNotas: '+RAW:'');
       st.textContent='¡Listo! Te llevamos a WhatsApp…';
       window.location.href='https://wa.me/'+WSP+'?text='+encodeURIComponent(t);
       setTimeout(function(){btn.disabled=false},3000);
@@ -257,6 +306,36 @@ footer img{height:46px;margin:0 auto 12px}
     fetch(PEDIDO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json()}).then(function(j){clearTimeout(tm);ir(j&&j.ok?j.ref:0)})
       .catch(function(){clearTimeout(tm);ir(0)});
+  });
+})();
+</script>
+<script>
+(function(){
+  var cur=null;
+  function stopAll(){if(cur){cur.stop();cur=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+  [].forEach.call(document.querySelectorAll('.mp'),function(box){
+    var btn=box.querySelector('.play'),bars=box.querySelector('.bars'),note=box.parentNode.querySelector('.tn');
+    var H=[30,55,40,70,45,85,50,65,35,75,55,90,45,60,30,70,50,80,40,60];
+    H.forEach(function(h){var i=document.createElement('i');i.style.height=h+'%';bars.appendChild(i)});
+    var el=bars.children,audio=null,on=false,tick=null;
+    function setBars(p){var n=Math.round(p*el.length);for(var k=0;k<el.length;k++)el[k].className=k<n?'on':''}
+    var api={stop:function(){on=false;box.classList.remove('playing');btn.textContent='▶';clearInterval(tick);setBars(0);if(audio){audio.pause();audio.currentTime=0}}};
+    function fake(ms){var t0=Date.now();clearInterval(tick);tick=setInterval(function(){setBars(Math.min((Date.now()-t0)/ms,1))},120)}
+    function tts(){
+      if(!window.speechSynthesis){api.stop();return}
+      note.textContent='Voz de prueba. En tu pedido la voz es grabada por una persona.';
+      var u=new SpeechSynthesisUtterance(box.getAttribute('data-text'));u.lang='es-AR';u.pitch=parseFloat(box.getAttribute('data-pitch'))||1;u.rate=parseFloat(box.getAttribute('data-rate'))||1;
+      var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('es')===0});if(v.length)u.voice=v[0];
+      u.onend=api.stop;u.onerror=api.stop;speechSynthesis.speak(u);fake(20000)
+    }
+    btn.onclick=function(){
+      if(on){stopAll();return}
+      stopAll();cur=api;on=true;box.classList.add('playing');btn.textContent='❚❚';note.textContent='';
+      audio=new Audio(box.getAttribute('data-audio'));audio.onended=api.stop;
+      audio.ontimeupdate=function(){if(audio.duration)setBars(audio.currentTime/audio.duration)};
+      audio.onerror=function(){if(on)tts()};
+      var p=audio.play();if(p&&p.catch)p.catch(function(){if(on)tts()});
+    };
   });
 })();
 </script>
