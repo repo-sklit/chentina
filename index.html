@@ -91,7 +91,7 @@ footer img{height:46px;margin:0 auto 12px}
 
 .occ{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .occ figure{border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12);background:#fff}
-.occ a{display:block}.occ img{width:100%;height:auto}
+.occ figure.wide{grid-column:1/-1;width:calc(50% - 9px);justify-self:center}.occ a{display:block}.occ img{width:100%;height:auto}
 @media(max-width:560px){.occ{gap:10px}}
 
 .vox{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -170,6 +170,7 @@ footer img{height:46px;margin:0 auto 12px}
     <figure><a href="#pedido" class="pick" data-oc="Papá Noel" data-voz="Papá Noel, con el nombre del chico"><img src="img/papa-noel.jpg" alt="Parlante astronauta con mensaje de Papá Noel" width="720" height="720" loading="lazy"></a></figure>
     <figure><a href="#pedido" class="pick" data-oc="Reyes Magos" data-voz="Reyes Magos, con el nombre del chico"><img src="img/reyes-magos.jpg" alt="Parlante tele retro para Reyes Magos" width="720" height="720" loading="lazy"></a></figure>
     <figure><a href="#pedido" class="pick" data-oc="Casamiento / souvenir" data-voz=""><img src="img/casamiento.jpg" alt="Parlante souvenir para casamientos" width="720" height="720" loading="lazy"></a></figure>
+    <figure class="wide"><a href="#pedido" class="pick" data-oc="Otra" data-voz=""><img src="img/tv-recuerdo.jpg" alt="Parlante tele retro con una foto de familia en la pantalla" width="720" height="720" loading="lazy"></a></figure>
   </div>
   <p style="text-align:center;margin-top:24px"><a class="btn" href="#pedido">Quiero el mío</a></p>
 </div></section>
