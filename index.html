@@ -91,7 +91,7 @@ footer img{height:46px;margin:0 auto 12px}
 
 .occ{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .occ figure{border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12);background:#fff}
-.occ img{width:100%;height:auto}
+.occ a{display:block}.occ img{width:100%;height:auto}
 @media(max-width:560px){.occ{gap:10px}}
 
 .vox{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -166,10 +166,10 @@ footer img{height:46px;margin:0 auto 12px}
   <h2>Para cada ocasión</h2>
   <p style="text-align:center;max-width:560px;margin:-12px auto 26px">Navidad, Reyes, un casamiento o ese amigo que no ves hace tiempo: tu voz llega adentro del regalo.</p>
   <div class="occ">
-    <figure><img src="img/amigo-invisible.jpg" alt="Parlante tele retro para el amigo invisible" loading="lazy"></figure>
-    <figure><img src="img/papa-noel.jpg" alt="Parlante astronauta con mensaje de Papá Noel" loading="lazy"></figure>
-    <figure><img src="img/reyes-magos.jpg" alt="Parlante tele retro para Reyes Magos" loading="lazy"></figure>
-    <figure><img src="img/casamiento.jpg" alt="Parlante souvenir para casamientos" loading="lazy"></figure>
+    <figure><a href="#pedido" class="pick" data-oc="Amigo invisible" data-voz=""><img src="img/amigo-invisible.jpg" alt="Parlante tele retro para el amigo invisible" width="720" height="720" loading="lazy"></a></figure>
+    <figure><a href="#pedido" class="pick" data-oc="Papá Noel" data-voz="Papá Noel, con el nombre del chico"><img src="img/papa-noel.jpg" alt="Parlante astronauta con mensaje de Papá Noel" width="720" height="720" loading="lazy"></a></figure>
+    <figure><a href="#pedido" class="pick" data-oc="Reyes Magos" data-voz="Reyes Magos, con el nombre del chico"><img src="img/reyes-magos.jpg" alt="Parlante tele retro para Reyes Magos" width="720" height="720" loading="lazy"></a></figure>
+    <figure><a href="#pedido" class="pick" data-oc="Casamiento / souvenir" data-voz=""><img src="img/casamiento.jpg" alt="Parlante souvenir para casamientos" width="720" height="720" loading="lazy"></a></figure>
   </div>
   <p style="text-align:center;margin-top:24px"><a class="btn" href="#pedido">Quiero el mío</a></p>
 </div></section>
@@ -182,14 +182,15 @@ footer img{height:46px;margin:0 auto 12px}
       <div class="pl mp" data-audio="audio/papa-noel.mp3" data-pitch="0.55" data-rate="0.8" data-text="Jo, jo, jo! Hola Lucía. Soy Papá Noel y te hablo desde el Polo Norte. Me contaron que te portaste muy bien este año y que ayudaste mucho en tu casa. Por eso te mando este regalo, con muchísimo cariño. Cuidá a tu familia, y recordá que la magia está en quererse. Feliz Navidad.">
         <button class="play" aria-label="Escuchar a Papá Noel">▶</button><div class="bars"></div></div>
       <small class="tn"></small>
-      <ul><li>Dice su nombre</li><li>Menciona algo que hizo bien</li><li>Podés bloquearlo hasta el 24/12</li></ul></div>
+      <ul><li>Dice su nombre</li><li>Menciona algo que hizo bien</li><li>Podés bloquearlo hasta el 24/12</li></ul>
+      <p style="margin-top:16px"><a class="btn sm pick" href="#pedido" data-oc="Papá Noel" data-voz="Papá Noel, con el nombre del chico">Pedir a Papá Noel</a></p></div>
     <div class="card"><span class="tag">6 de enero</span><h3>Reyes Magos</h3><p>“Melchor, Gaspar y Baltasar te saludan, Mateo…”</p>
       <div class="pl mp" data-audio="audio/reyes.mp3" data-pitch="0.75" data-rate="0.85" data-text="Hola Mateo. Somos Melchor, Gaspar y Baltasar, y llegamos de muy lejos siguiendo la estrella. Sabemos que sos un gran hermano y que cuidás tus cosas. Dejamos este regalo escondido para vos. Compartí con los demás, y recordá que la magia está en quererse. Hasta el año que viene.">
         <button class="play" aria-label="Escuchar a los Reyes Magos">▶</button><div class="bars"></div></div>
       <small class="tn"></small>
-      <ul><li>Dice su nombre</li><li>Los tres Reyes en un mismo mensaje</li><li>Podés bloquearlo hasta el 5/1</li></ul></div>
+      <ul><li>Dice su nombre</li><li>Los tres Reyes en un mismo mensaje</li><li>Podés bloquearlo hasta el 5/1</li></ul>
+      <p style="margin-top:16px"><a class="btn sm pick" href="#pedido" data-oc="Reyes Magos" data-voz="Reyes Magos, con el nombre del chico">Pedir a los Reyes</a></p></div>
   </div>
-  <p style="text-align:center;margin-top:24px"><a class="btn" href="#pedido">Pedir con su nombre</a></p>
 </div></section>
 
 <section class="alt price"><div class="wrap">
@@ -215,7 +216,7 @@ footer img{height:46px;margin:0 auto 12px}
     </div>
     <div class="two">
       <div><label for="oc">Ocasión</label>
-        <select id="oc" name="ocasion"><option>Cumpleaños</option><option>Día de la Madre</option><option>Día del Padre</option><option>Navidad</option><option>Nacimiento</option><option>Aniversario</option><option>Otra</option></select></div>
+        <select id="oc" name="ocasion"><option>Cumpleaños</option><option>Navidad</option><option>Papá Noel</option><option>Reyes Magos</option><option>Amigo invisible</option><option>Casamiento / souvenir</option><option>Día de la Madre</option><option>Día del Padre</option><option>Nacimiento</option><option>Aniversario</option><option>Otra</option></select></div>
       <div><label for="wsp">Tu WhatsApp</label><input id="wsp" name="whatsapp" type="tel" maxlength="30" required placeholder="11 5555 1234" autocomplete="tel"></div>
     </div>
     <label for="vz">¿Quién graba el mensaje?</label>
@@ -336,6 +337,18 @@ footer img{height:46px;margin:0 auto 12px}
       audio.onerror=function(){if(on)tts()};
       var p=audio.play();if(p&&p.catch)p.catch(function(){if(on)tts()});
     };
+  });
+})();
+</script>
+<script>
+(function(){
+  var oc=document.getElementById('oc'),vz=document.getElementById('vz');
+  function setSel(sel,val){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===val){sel.selectedIndex=i;return}}}
+  [].forEach.call(document.querySelectorAll('.pick'),function(a){
+    a.addEventListener('click',function(){
+      setSel(oc,a.getAttribute('data-oc')||''); var v=a.getAttribute('data-voz');
+      vz.selectedIndex=0; if(v)setSel(vz,v);
+    });
   });
 })();
 </script>
